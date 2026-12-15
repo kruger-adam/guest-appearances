@@ -764,3 +764,9 @@ details > summary::-webkit-details-marker { display: none; }
 .ga-msg.err { color: #f87171; }
 .ga-link { background: none; border: none; padding: 0; color: var(--text-dim); font-size: 0.8rem; text-decoration: underline; cursor: pointer; justify-self: start; }
 .ga-link:hover { color: var(--text); }
+.ga-filters { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.9rem; }
+.ga-filter { font-size: 0.78rem; color: var(--text-dim); background: none; border: 1px solid var(--border); border-radius: 999px; padding: 0.2rem 0.65rem; cursor: pointer; }
+.ga-filter span { opacity: 0.6; margin-left: 0.15rem; }
+.ga-filter:hover:not(:disabled) { color: var(--text); border-color: var(--text-dim); }
+.ga-filter.on { color: var(--bg); background: var(--text); border-color: var(--text); }
+.ga-filter:disabled { opacity: 0.35; cursor: default; }

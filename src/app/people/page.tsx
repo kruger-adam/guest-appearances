@@ -4,6 +4,7 @@ import { createServerClient } from "@/lib/supabase/server";
 import PeopleManager from "@/components/PeopleManager";
 import FeedLink from "@/components/FeedLink";
 import SignOutButton from "@/components/SignOutButton";
+import RecentAppearances from "@/components/RecentAppearances";
 import type { FeedItem, Person } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -35,7 +36,8 @@ export default async function PeoplePage() {
     if (m) m.people.push(it.person_name);
     else merged.set(it.track_id, { ...it, people: [it.person_name] });
   }
-  const recent = [...merged.values()].slice(0, 40);
+  const recent = [...merged.values()];
+  const names = ((people ?? []) as Person[]).map((p) => p.name);
 
   return (
     <main className="container">
@@ -70,31 +72,7 @@ export default async function PeoplePage() {
 
       <section className="ga-section">
         <h2>Recent appearances</h2>
-        {recent.length === 0 ? (
-          <p className="ga-hint">
-            Nothing yet. The daily check runs on its own; new people get their last 30 days added on the next run.
-          </p>
-        ) : (
-          <div className="episode-list">
-            {recent.map((e) => (
-              <div className="episode" key={e.track_id}>
-                <div className="episode-info">
-                  <div className="episode-podcast">
-                    {e.people.join(" & ")} · {e.show}
-                    {e.label === "unsure" && <span className="ga-badge">unsure</span>}
-                  </div>
-                  <a className="episode-title" href={e.apple_url ?? "#"} target="_blank" rel="noreferrer">
-                    {e.title}
-                  </a>
-                  <div className="episode-meta">
-                    <span>{new Date(e.published_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</span>
-                    {e.duration_secs ? <span>{Math.round(e.duration_secs / 60)} min</span> : null}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
+        <RecentAppearances items={recent} names={names} />
       </section>
     </main>
   );
