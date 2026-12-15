@@ -770,3 +770,12 @@ details > summary::-webkit-details-marker { display: none; }
 .ga-filter:hover:not(:disabled) { color: var(--text); border-color: var(--text-dim); }
 .ga-filter.on { color: var(--bg); background: var(--text); border-color: var(--text); }
 .ga-filter:disabled { opacity: 0.35; cursor: default; }
+.ga-suggest { position: relative; }
+.ga-suggest-list { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 0.25rem 0; list-style: none; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.35); max-height: 18rem; overflow-y: auto; }
+.ga-suggest-item { display: flex; flex-direction: column; gap: 0.05rem; padding: 0.45rem 0.7rem; cursor: pointer; }
+.ga-suggest-item.on, .ga-suggest-item:hover { background: var(--bg); }
+.ga-suggest-name { font-size: 0.9rem; color: var(--text); }
+.ga-suggest-desc { font-size: 0.75rem; color: var(--text-dim); }
+.ga-check { font-size: 0.78rem; color: var(--text-dim); margin: 0.35rem 0 0; }
+.ga-check.ok { color: #4ade80; }
+.ga-check.warn { color: #fbbf24; }

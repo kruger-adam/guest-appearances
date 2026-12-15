@@ -222,7 +222,16 @@ def main():
         known_by_person[key] = [k for k in known if k["label"] in ("guest", "unsure")]
 
         found = {}
-        for q in [name] + extra:
+        # Also search the surname alone: titles like "Dario & Daniela Amodei" rank low for
+        # the full name. Matching still needs every part of the name, so this adds no noise.
+        queries = [name] + extra
+        words = [w for w in name.split()
+                 if fold(w).strip(".,") not in {"jr", "sr", "ii", "iii", "iv", "phd", "md", "dr"}]
+        surname = words[-1] if len(words) > 1 else ""
+        if len(tokens(surname)) == 1 and len(surname) >= 3 \
+                and surname.lower() not in {q.lower() for q in queries}:
+            queries.append(surname)
+        for q in queries:
             for x in apple_search(q):
                 tid = x.get("trackId")
                 rel = x.get("releaseDate")

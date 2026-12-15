@@ -1,13 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import type { Person } from "@/lib/types";
+import NameField, { type Check } from "@/components/NameField";
 
 export default function PeopleManager({ people }: { people: Person[] }) {
   const [name, setName] = useState("");
   const [extra, setExtra] = useState("");
+  const [more, setMore] = useState(false);
+  const [check, setCheck] = useState<Check>({ state: "idle" });
+  const autoExtra = useRef(""); // extra searches filled in from Wikidata, not typed
   const [list, setList] = useState("");
   const [bulk, setBulk] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -35,6 +39,8 @@ export default function PeopleManager({ people }: { people: Person[] }) {
     }
     setName("");
     setExtra("");
+    setMore(false);
+    setCheck({ state: "idle" });
     setMsg({ text: `Added ${clean}. Their appearances from the last 30 days arrive with the next daily check.` });
     router.refresh();
   }
@@ -134,25 +140,45 @@ export default function PeopleManager({ people }: { people: Person[] }) {
         </form>
       ) : (
       <form className="ga-add" onSubmit={add}>
-        <input
-          placeholder="Full name, e.g. Dario Amodei"
+        <NameField
           value={name}
-          onChange={(e) => setName(e.target.value)}
-          required
-          minLength={3}
-          maxLength={80}
+          onChange={setName}
+          onOtherNames={(names) => {
+            if (names.length) {
+              autoExtra.current = names.join(", ");
+              setExtra(autoExtra.current);
+              setMore(true);
+            } else if (autoExtra.current && extra === autoExtra.current) {
+              autoExtra.current = "";
+              setExtra("");
+            }
+          }}
+          check={check}
+          onCheck={setCheck}
         />
-        <input
-          placeholder="Optional extra searches, comma-separated, e.g. Amodei"
-          value={extra}
-          onChange={(e) => setExtra(e.target.value)}
-        />
-        <span className="field-hint">
-          Use the full name as it usually appears in episode titles. Extra searches catch episodes
-          that list the name differently (a surname alone, a nickname, another spelling).
-        </span>
+        {more ? (
+          <>
+            <input
+              placeholder="Extra searches, comma-separated, e.g. another spelling"
+              value={extra}
+              onChange={(e) => setExtra(e.target.value)}
+            />
+            <span className="field-hint">
+              The daily check already searches the full name and the surname. Add other names that episodes
+              might use instead: another spelling, a nickname, a maiden name.
+            </span>
+          </>
+        ) : (
+          <button type="button" className="ga-link" onClick={() => setMore(true)}>
+            More options
+          </button>
+        )}
         <button type="submit" className="btn-primary" disabled={busy}>
-          {busy ? "Saving..." : "Add person"}
+          {busy
+            ? "Saving..."
+            : check.state === "done" && check.named === 0 && check.name === name.trim().replace(/\s+/g, " ")
+              ? "Add anyway"
+              : "Add person"}
         </button>
         <button type="button" className="ga-link" onClick={() => setBulk(true)}>
           Paste a list instead

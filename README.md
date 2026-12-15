@@ -12,8 +12,8 @@ Keyword alerts don't fix it either, because most new episodes that mention a wel
 
 ## How it works
 
-1. You list people on a small web page.
-2. Once a day, a job searches Apple Podcasts for each name and keeps new episodes whose title or description names the person.
+1. You list people on a small web page. As you type, it suggests names from [Wikidata](https://www.wikidata.org) so the spelling is right, and it checks the name against Apple Podcasts (a misspelled name finds nothing, which looks the same as no appearances).
+2. Once a day, a job searches Apple Podcasts for each name and surname and keeps new episodes whose title or description names the person.
 3. Claude reads each episode's show, title, description and length, and keeps the real appearances (interviews, panels, debates, talks). It drops episodes that only discuss the person, reposts of someone else's interview, essay readings, AI-generated recaps, and the person's own show. Copies of the same interview posted on several feeds are collapsed into one.
 4. Real appearances go into a private RSS feed. Subscribe to it in Pocket Casts (or any podcast app) and they show up like episodes of any other show, with the original show's name in each title. Episodes Claude can't call are marked "(unsure)".
 
