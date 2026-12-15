@@ -1,0 +1,10 @@
+{
+  "supabase_url": "https://YOUR-PROJECT.supabase.co",
+  "supabase_anon_key": "YOUR-ANON-OR-PUBLISHABLE-KEY",
+  "keychain_service": "guest-appearances-job-secret",
+  "claude_bin": "claude",
+  "model": "sonnet",
+  "batch_size": 40,
+  "backfill_days": 30,
+  "overlap_days": 3
+}

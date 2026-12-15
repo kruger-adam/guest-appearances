@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Copy to ~/Library/LaunchAgents/, replace /PATH/TO with your clone's path, then:
+     launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.guest-appearances.daily.plist -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.guest-appearances.daily</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/zsh</string>
+    <string>/PATH/TO/guest-appearances/pipeline/run.sh</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Hour</key><integer>7</integer><key>Minute</key><integer>40</integer></dict>
+    <dict><key>Hour</key><integer>12</integer><key>Minute</key><integer>40</integer></dict>
+    <dict><key>Hour</key><integer>17</integer><key>Minute</key><integer>40</integer></dict>
+  </array>
+  <key>StandardOutPath</key><string>/tmp/guest-appearances.out</string>
+  <key>StandardErrorPath</key><string>/tmp/guest-appearances.err</string>
+</dict>
+</plist>
