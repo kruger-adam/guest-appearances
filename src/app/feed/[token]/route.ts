@@ -13,6 +13,13 @@ function esc(s: string) {
     .replace(/'/g, "&apos;");
 }
 
+// Apple episode links look like https://podcasts.apple.com/us/podcast/<show>/id<showId>?i=<episodeId>.
+// Pocket Casts opens a show from its Apple ID, so link there to play the original episode.
+function pocketCastsShowUrl(appleUrl: string | null) {
+  const id = appleUrl?.match(/\/id(\d+)/)?.[1];
+  return id ? `https://pca.st/itunes/${id}` : null;
+}
+
 function cdata(s: string) {
   return `<![CDATA[${s.replace(/]]>/g, "]]]]><![CDATA[>")}]]>`;
 }
@@ -37,10 +44,14 @@ export async function GET(request: NextRequest, ctx: RouteContext<"/feed/[token]
     .filter((e) => e.audio_url)
     .map((e) => {
       const who = e.people.join(" & ");
+      const pcUrl = pocketCastsShowUrl(e.apple_url);
       const title = `${e.label === "unsure" ? "(unsure) " : ""}${who} on ${e.show}: ${e.title}`;
       const body =
         (e.label === "unsure" ? `<p><em>Not sure ${esc(who)} takes part: ${esc(e.why ?? "")}</em></p>` : "") +
         `<p>${esc(e.description ?? "")}</p>` +
+        (pcUrl
+          ? `<p><a href="${esc(pcUrl)}">Open ${esc(e.show)} in Pocket Casts</a> to play the original episode there.</p>`
+          : "") +
         (e.apple_url ? `<p><a href="${esc(e.apple_url)}">Original episode on Apple Podcasts</a></p>` : "");
       return [
         "<item>",
